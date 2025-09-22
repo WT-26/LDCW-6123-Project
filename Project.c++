@@ -3,23 +3,25 @@
 int main() {
     std::cout << "=== Coursera Learning Path Advisor ===\n\n";
 
+    // Interest area (kept from stage 2)
     int area;
     while (true) {
-        std::cout << "Choose an interest area:\n";
-        std::cout << "1) Data & Analytics\n";
-        std::cout << "2) IT Support & Cybersecurity\n";
-        std::cout << "3) UX / Product / Design\n";
-        std::cout << "4) Business & Management\n";
-        std::cout << "5) Language & Personal Development\n";
-        std::cout << "Enter 1-5: ";
-
-        if (std::cin >> area && area >= 1 && area <= 5) {
-            break; // valid input
-        } else {
-            std::cout << "Invalid choice. Please enter a number 1-5.\n\n";
-            std::cin.clear();
-            std::cin.ignore(10000, '\n');
-        }
+        std::cout << "Choose an interest area (1–5): ";
+        if (std::cin >> area && area >= 1 && area <= 5) break;
+        std::cout << "Invalid choice. Try again.\n";
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
     }
+
+    // Study hours
+    int hours;
+    while (true) {
+        std::cout << "\nHours you can study per week: ";
+        if (std::cin >> hours && hours > 0) break;
+        std::cout << "Invalid input. Enter a positive number.\n";
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+    }
+
     return 0;
 }
