@@ -53,7 +53,5 @@ int main() {
         else std::cout << "Invalid input. Try again.\n";
     }
 
-    
-
     return 0;
 }
